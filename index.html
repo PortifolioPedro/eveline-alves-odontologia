@@ -275,12 +275,12 @@ footer{padding:38px 20px}
     <h3>Solicitar agendamento</h3>
     <p>Preencha seus dados para solicitar o agendamento.</p>
     <label for="nome">Seu nome completo</label>
-    <input id="nome" name="nome" required autocomplete="name" placeholder="Como podemos te chamar?">
+    <input id="nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?">
     <div class="two">
       <div><label for="telefone">Seu WhatsApp</label>
-      <input id="telefone" name="telefone" required inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+      <input id="telefone" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
       <div><label for="tratamento">Tratamento de interesse</label>
-      <select id="tratamento" name="tratamento" required>
+      <select id="tratamento" name="tratamento">
         <option value="">Selecione…</option>
         <option>Avaliação geral</option><option>Limpeza e profilaxia</option>
         <option>Raspagem e alisamento radicular</option><option>Restaurações</option>
@@ -318,11 +318,10 @@ var WHATSAPP_CLINICA = "5585987712918";
 document.getElementById('formAgendamento').addEventListener('submit', function(e){
   e.preventDefault();
   var f = e.target, msg = document.getElementById('formMsg');
-  if(!f.checkValidity()){ f.reportValidity(); return; }
   var texto = 'Olá, Dra. Eveline! Quero agendar uma avaliação.%0A'
     + '%0ANome: ' + encodeURIComponent(f.nome.value)
     + '%0AMeu WhatsApp: ' + encodeURIComponent(f.telefone.value)
-    + '%0ATratamento: ' + encodeURIComponent(f.tratamento.value)
+    + '%0ATratamento: ' + encodeURIComponent(f.tratamento.value || 'a combinar')
     + '%0ADia de preferência: ' + encodeURIComponent(f.dia.value || 'a combinar')
     + '%0APeríodo: ' + encodeURIComponent(f.periodo.value || 'a combinar')
     + (f.endereco.value ? '%0AEndereço: ' + encodeURIComponent(f.endereco.value) : '')
